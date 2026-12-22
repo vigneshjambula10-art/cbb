@@ -1,0 +1,6 @@
+{
+  "name": "ClickBee Media",
+  "description": "ClickBee Media is a creative digital marketing company bringing strategy, content, SEO, ads and conversions together under one roof.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
