@@ -1,3 +1,20 @@
+export function LogoWordmark({className = ''}: {className?: string}) {
+  return (
+    <span
+      className={`relative block shrink-0 overflow-hidden ${className}`}
+      style={{aspectRatio: '1060 / 205'}}
+    >
+      <img
+        src="/assets/aistudio/image_79e8919f.png"
+        alt="ClickBee Media"
+        draggable={false}
+        className="pointer-events-none absolute max-w-none select-none mix-blend-lighten"
+        style={{width: '118.3%', left: '-11.32%', top: '-251.2%'}}
+      />
+    </span>
+  );
+}
+
 interface BeeMarkProps {
   className?: string;
 }

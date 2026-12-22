@@ -46,13 +46,13 @@ export function Hero() {
               fetchPriority="high"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className="h-full w-full object-cover object-[76%_48%]"
+              className="h-full w-full object-cover object-[70%_44%]"
             />
           )}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/72 to-[#080808]/20" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#080808] to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/55 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#080808] via-[#080808]/65 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#080808]/90 to-transparent" />
       </div>
 
       {/* Main editorial hero content */}

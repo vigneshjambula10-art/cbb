@@ -7,7 +7,7 @@ import {
   buildWhatsAppUrl,
   scrollToSection,
 } from '../data/siteData';
-import {BeeMark} from './BrandMarks';
+import {BeeMark, LogoWordmark} from './BrandMarks';
 
 export function Footer() {
   const openService = (serviceId: string) => {
@@ -44,13 +44,14 @@ export function Footer() {
           <div className="lg:col-span-4">
             <a
               href="#home"
+              aria-label="ClickBee Media, back to top"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('home');
               }}
-              className="display inline-block text-2xl text-white transition-colors hover:text-[#FFC400]"
+              className="inline-block"
             >
-              ClickBee Media
+              <LogoWordmark className="w-[190px]" />
             </a>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-neutral-400">
               A creative digital marketing company bringing strategy, content,

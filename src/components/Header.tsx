@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {ArrowUpRight, Menu, X} from 'lucide-react';
 import {NAV_LINKS, scrollToSection} from '../data/siteData';
+import {LogoWordmark} from './BrandMarks';
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -68,13 +69,14 @@ export function Header() {
           {/* Zone 1: Single-line brand wordmark */}
           <a
             href="#home"
+            aria-label="ClickBee Media, back to top"
             onClick={(e) => {
               e.preventDefault();
               handleNav('home');
             }}
-            className="display shrink-0 whitespace-nowrap text-xl tracking-tight text-white transition-colors hover:text-[#FFC400]"
+            className="block shrink-0"
           >
-            ClickBee Media
+            <LogoWordmark className="w-[148px] sm:w-[172px]" />
           </a>
 
           {/* Zone 2: 4 concise single-line text links */}

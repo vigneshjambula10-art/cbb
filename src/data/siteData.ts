@@ -48,11 +48,16 @@ export function buildWhatsAppUrl(message?: string): string {
 }
 
 export const SITE_IMAGES = {
-  hero: '/src/assets/images/hero_clickbee_1797947844399.jpg',
+  hero: '/src/assets/images/hero_cinematic_billboard_1797948511655.jpg',
   aboutStudio: '/src/assets/images/about_studio_1797947840501.jpg',
   aboutDetail: '/src/assets/images/about_detail_1797947840751.jpg',
   localGrowth: '/src/assets/images/service_local_growth_1797947842918.jpg',
   cro: '/src/assets/images/service_cro_1797947844258.jpg',
+  marketResearch: '/src/assets/images/service_market_research_1797948842518.jpg',
+  orm: '/src/assets/images/service_orm_1797948844815.jpg',
+  graphicDesign: '/src/assets/images/service_graphic_design_1797948842914.jpg',
+  seo: '/src/assets/images/service_seo_1797948842538.jpg',
+  socialMedia: '/src/assets/images/service_social_media_1797948843602.jpg',
   reels: '/src/assets/images/service_video_reels_1797947843874.jpg',
 };
 
@@ -245,7 +250,8 @@ export const SPECIALISED_SERVICES: SpecialisedService[] = [
     id: 'market-research',
     title: 'Market Research & Competitor Analysis',
     blurb: 'Decisions built on evidence, not guesswork.',
-    plate: 'market-research',
+    image: SITE_IMAGES.marketResearch,
+    alt: 'Printed market research notes and competitor charts under a focused desk lamp',
     items: [
       'Industry research',
       'Target audience research',
@@ -263,7 +269,8 @@ export const SPECIALISED_SERVICES: SpecialisedService[] = [
     id: 'orm',
     title: 'Online Reputation Management',
     blurb: 'What people say about you, handled with care.',
-    plate: 'orm',
+    image: SITE_IMAGES.orm,
+    alt: 'A boutique cafe owner serving espresso to a smiling customer',
     items: [
       'Online brand reputation monitoring',
       'Google review management',
@@ -280,7 +287,8 @@ export const SPECIALISED_SERVICES: SpecialisedService[] = [
     id: 'graphic-design',
     title: 'Graphic Design',
     blurb: 'A brand that looks as good as it works.',
-    plate: 'graphic-design',
+    image: SITE_IMAGES.graphicDesign,
+    alt: 'Tactile brand identity stationery and swatch fan on a dark slate surface',
     items: [
       'Social media posts, carousels and stories',
       'Logos, brand kits and style guides',
@@ -293,7 +301,8 @@ export const SPECIALISED_SERVICES: SpecialisedService[] = [
     id: 'seo',
     title: 'SEO',
     blurb: 'Show up when it matters, and stay there.',
-    plate: 'seo',
+    image: SITE_IMAGES.seo,
+    alt: 'A strategist working on a laptop in a shadowed concrete studio at night',
     items: [
       'Keyword research and competitor analysis',
       'On-page optimization (titles, meta tags, content, internal links)',
@@ -307,7 +316,8 @@ export const SPECIALISED_SERVICES: SpecialisedService[] = [
     id: 'social-media',
     title: 'Social Media Management',
     blurb: 'Consistent, on-brand, and actually answered.',
-    plate: 'social-media',
+    image: SITE_IMAGES.socialMedia,
+    alt: 'Creative team hands holding dark smartphones around a studio table',
     items: [
       'Profile setup and optimization',
       'Content calendar and posting schedule',
