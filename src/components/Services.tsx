@@ -52,9 +52,9 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative bg-[#080808] py-24 sm:py-32 lg:py-40"
+      className="relative scroll-mt-[64px] bg-[#080808] py-16 sm:scroll-mt-[72px] sm:py-28 lg:py-40"
     >
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionKicker index="03">Services</SectionKicker>
 
         <h2 className="display h-section reveal max-w-4xl">
@@ -80,7 +80,7 @@ export function Services() {
                     onClick={() => setActiveStageIdx(idx)}
                     onMouseEnter={() => setActiveStageIdx(idx)}
                     onFocus={() => setActiveStageIdx(idx)}
-                    className="group flex w-full items-baseline gap-5 py-5 text-left sm:py-6"
+                    className="group flex w-full items-baseline gap-4 py-4.5 text-left sm:gap-5 sm:py-6"
                   >
                     <span
                       className={`shrink-0 font-mono text-xs tabular-nums tracking-[0.16em] transition-colors duration-200 ${
@@ -90,9 +90,9 @@ export function Services() {
                       0{idx + 1}.
                     </span>
                     <span
-                      className={`display text-xl transition-[color,transform] duration-300 sm:text-3xl lg:text-4xl ${
+                      className={`display text-lg transition-[color,transform] duration-300 sm:text-3xl lg:text-4xl ${
                         isActive
-                          ? 'translate-x-2 text-white'
+                          ? 'translate-x-1.5 text-white sm:translate-x-2'
                           : 'text-neutral-600 group-hover:text-neutral-300'
                       }`}
                     >
@@ -103,10 +103,10 @@ export function Services() {
                   {/* Mobile inline panel */}
                   <div className="accordion-content lg:hidden" data-open={isActive}>
                     <div className="accordion-inner">
-                      <p className="pb-2 pl-10 text-sm text-[#FFC400]">
+                      <p className="pb-2 pl-7 text-sm text-[#FFC400] sm:pl-10">
                         {stage.line}
                       </p>
-                      <BulletList items={stage.items} className="mb-6 pl-10" />
+                      <BulletList items={stage.items} className="mb-5 pl-7 sm:mb-6 sm:pl-10" />
                     </div>
                   </div>
                 </li>
@@ -149,7 +149,7 @@ export function Services() {
                 <li
                   key={service.id}
                   id={`service-${service.id}`}
-                  className="scroll-mt-24 border-b border-neutral-800"
+                  className="scroll-mt-20 border-b border-neutral-800 sm:scroll-mt-24"
                 >
                   <button
                     type="button"
@@ -158,14 +158,14 @@ export function Services() {
                     onClick={() =>
                       setOpenServiceId(isOpen ? null : service.id)
                     }
-                    className="group grid w-full grid-cols-12 items-center gap-4 py-7 text-left transition-colors sm:py-9"
+                    className="group grid w-full grid-cols-12 items-center gap-3 py-5 text-left transition-colors sm:gap-4 sm:py-9"
                   >
                     <span className="col-span-2 font-mono text-xs tabular-nums tracking-[0.16em] text-[#FFC400] sm:col-span-1">
                       0{idx + 1}.
                     </span>
                     <div className="col-span-8 sm:col-span-9 lg:grid lg:grid-cols-9 lg:items-baseline lg:gap-6">
                       <span
-                        className={`display block text-xl transition-colors duration-200 sm:text-3xl lg:col-span-5 ${
+                        className={`display block text-lg transition-colors duration-200 sm:text-3xl lg:col-span-5 ${
                           isOpen
                             ? 'text-[#FFC400]'
                             : 'text-white group-hover:text-[#FFC400]'

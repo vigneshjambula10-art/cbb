@@ -6,6 +6,7 @@ import {Footer} from './components/Footer';
 import {Header} from './components/Header';
 import {Hero} from './components/Hero';
 import {Marquee} from './components/Marquee';
+import {SectionRail} from './components/SectionRail';
 import {Services} from './components/Services';
 import {WhyUs} from './components/WhyUs';
 
@@ -54,11 +55,15 @@ export default function App() {
 
   return (
     <div className="grain min-h-screen bg-[#080808] text-white">
-      <a href="#about" className="skip-link">
+      <a
+        href="#about"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[#FFC400] focus:px-4 focus:py-3 focus:font-semibold focus:text-[#080808]"
+      >
         Skip to content
       </a>
 
       <Header />
+      <SectionRail />
       <FloatingWhatsApp />
 
       <main>

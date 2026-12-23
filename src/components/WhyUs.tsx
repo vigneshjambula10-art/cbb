@@ -367,7 +367,7 @@ function GrowthChart({
               {isHovered && idx !== 0 && !isEnd && (
                 <g>
                   <rect
-                    x={cx - 42}
+                    x={Math.min(dims.W - dims.r - 84, Math.max(dims.l, cx - 42))}
                     y={cy - dims.dot - 34}
                     width="84"
                     height="24"
@@ -377,7 +377,7 @@ function GrowthChart({
                     strokeWidth="1"
                   />
                   <text
-                    x={cx}
+                    x={Math.min(dims.W - dims.r - 42, Math.max(dims.l + 42, cx))}
                     y={cy - dims.dot - 18}
                     textAnchor="middle"
                     fontSize={dims.fs - 1}
@@ -505,9 +505,9 @@ export function WhyUs() {
   return (
     <section
       id="why-us"
-      className="relative bg-[#141414] py-24 sm:py-32 lg:py-40"
+      className="relative scroll-mt-[64px] bg-[#141414] py-16 sm:scroll-mt-[72px] sm:py-28 lg:py-40"
     >
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionKicker index="02">Why Us</SectionKicker>
 
         <h2 className="display h-section reveal max-w-4xl">
@@ -532,15 +532,15 @@ export function WhyUs() {
         </div>
 
         {/* Growth chart panel */}
-        <div className="reveal mt-14 border border-neutral-800 bg-[#080808] p-4 sm:p-8 lg:mt-20 lg:p-12">
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <p className="font-mono text-xs text-neutral-400">
+        <div className="reveal mt-10 border border-neutral-800 bg-[#080808] p-3.5 sm:mt-14 sm:p-8 lg:mt-20 lg:p-12">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <p className="font-mono text-[11px] text-neutral-400 sm:text-xs">
               Monthly Enquiries Trajectory
             </p>
             <button
               type="button"
               onClick={handleReplay}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border border-neutral-700 px-3.5 py-2 font-mono text-xs text-neutral-200 transition-colors hover:border-[#FFC400] hover:bg-[#FFC400] hover:text-[#080808]"
+              className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border border-neutral-700 px-3.5 py-2 font-mono text-xs text-neutral-200 transition-colors hover:border-[#FFC400] hover:bg-[#FFC400] hover:text-[#080808]"
             >
               <RotateCcw size={13} />
               <span>Replay</span>
@@ -553,8 +553,8 @@ export function WhyUs() {
             isManualReplay={isManualReplay}
           />
 
-          <div className="mt-6 grid grid-cols-2 items-center gap-y-4 border border-neutral-800 bg-[#141414] px-5 py-5 sm:grid-cols-3 sm:px-8 sm:py-7">
-            <span className="col-span-2 text-sm text-neutral-400 sm:col-span-1 sm:text-lg">
+          <div className="mt-5 grid grid-cols-2 items-center gap-y-3 border border-neutral-800 bg-[#141414] px-4 py-4 sm:mt-6 sm:grid-cols-3 sm:px-8 sm:py-7">
+            <span className="col-span-2 text-xs text-neutral-400 sm:col-span-1 sm:text-lg">
               Monthly enquiries
             </span>
             <span className="flex items-center gap-3 text-2xl font-bold tabular-nums text-white sm:justify-center sm:text-4xl">
@@ -583,7 +583,7 @@ export function WhyUs() {
             {WHY_US_REASONS.map((reason, idx) => (
               <li
                 key={reason.title}
-                className="reveal water group border-b border-neutral-800 px-6 py-8 transition-colors sm:odd:border-r lg:border-r lg:[&:nth-child(3n)]:border-r-0 lg:py-10"
+                className="reveal water group border-b border-r-0 border-neutral-800 px-4 py-7 transition-colors sm:px-6 sm:py-8 sm:odd:border-r lg:border-r lg:[&:nth-child(3n)]:border-r-0 lg:py-10"
               >
                 <span className="fill-text font-mono text-xs tabular-nums tracking-[0.16em] text-neutral-500">
                   0{idx + 1}.

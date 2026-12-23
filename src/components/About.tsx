@@ -7,9 +7,9 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative bg-[#080808] py-24 sm:py-32 lg:py-40"
+      className="relative scroll-mt-[64px] bg-[#080808] py-16 sm:scroll-mt-[72px] sm:py-28 lg:py-40"
     >
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionKicker index="01">About Us</SectionKicker>
 
         <h2 className="display h-section reveal max-w-4xl">
@@ -17,7 +17,7 @@ export function About() {
           <span className="block text-[#FFC400]">hard to ignore.</span>
         </h2>
 
-        <div className="mt-16 grid items-start gap-14 lg:mt-24 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-12 grid items-start gap-12 sm:mt-16 sm:gap-14 lg:mt-24 lg:grid-cols-12 lg:gap-10">
           {/* Overlapping editorial photography */}
           <div className="reveal relative lg:col-span-6">
             <SafeImage
@@ -26,10 +26,10 @@ export function About() {
               className="aspect-[3/4] w-[82%]"
               imgClassName="mono-img"
             />
-            <div className="absolute -top-8 right-[6%] z-10 w-28 sm:-top-12 sm:w-40 lg:w-44">
+            <div className="absolute -top-6 right-1 z-10 w-24 sm:-top-12 sm:right-[6%] sm:w-40 lg:w-44">
               <BuzzStamp />
             </div>
-            <div className="absolute -bottom-8 right-0 w-[44%] border-[6px] border-[#080808] sm:-bottom-14">
+            <div className="absolute -bottom-6 right-0 w-[46%] border-4 border-[#080808] sm:-bottom-14 sm:w-[44%] sm:border-[6px]">
               <SafeImage
                 src={SITE_IMAGES.aboutDetail}
                 alt="Filming short-form vertical video content on a gimbal rig"
@@ -40,7 +40,7 @@ export function About() {
           </div>
 
           {/* Editorial copy and principles */}
-          <div className="pt-10 lg:col-span-5 lg:col-start-8 lg:pt-20">
+          <div className="pt-12 sm:pt-16 lg:col-span-5 lg:col-start-8 lg:pt-20">
             <p className="reveal text-xl font-medium leading-snug text-white sm:text-2xl">
               We&rsquo;re a creative digital marketing company for businesses that
               are good at what they do, and tired of being the best-kept secret
@@ -78,17 +78,33 @@ export function About() {
           </div>
         </div>
 
-        {/* Our story band */}
-        <div className="reveal mt-28 rounded-xl border border-neutral-800 bg-[#141414] p-8 sm:p-12 lg:mt-36 lg:p-16">
-          <h3 className="display text-4xl text-[#FFC400] sm:text-5xl">
-            Our story
+        {/* Our Story band */}
+        <div className="reveal mt-20 rounded-xl border border-neutral-800 bg-[#141414] p-6 sm:mt-28 sm:p-12 lg:mt-36 lg:p-16">
+          <h3 className="display text-3xl text-[#FFC400] sm:text-5xl">
+            Our Story
           </h3>
-          <p className="mt-8 max-w-3xl text-lg font-light leading-relaxed text-white sm:text-xl">
-            Posting is easy. Being remembered is not. ClickBee Media exists for
-            the second part: one team that plans the strategy, makes the work and
-            reads the numbers, so every piece of content has a job to do and a
-            customer to win.
+          <p className="mt-5 text-xl font-semibold leading-snug text-white sm:text-2xl">
+            Global Expertise. Local Business Growth.
           </p>
+          <div className="mt-6 max-w-3xl space-y-5 text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
+            <p>
+              At ClickBee Media, we bring global technology, creative expertise,
+              and innovative digital marketing solutions to local businesses. We
+              believe every business, regardless of its size or location,
+              deserves access to the tools, technology, and strategies needed to
+              compete and succeed.
+            </p>
+            <p>
+              Inspired by the dedication, teamwork, and hard work of bees, our
+              global team combines creativity, technology, and strategic
+              thinking to help businesses build stronger brands, reach more
+              customers, and grow with confidence.
+            </p>
+            <p className="font-normal text-white">
+              We bring the world of digital innovation to your business and turn
+              opportunities into growth.
+            </p>
+          </div>
 
           <div className="mt-12 grid gap-10 border-t border-neutral-800 pt-10 sm:grid-cols-2 lg:mt-16 lg:gap-16 lg:pt-12">
             {MISSION_VISION.map((item) => (

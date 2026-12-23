@@ -8,16 +8,17 @@ export function Hero() {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (prefersReduced || !finePointer) return;
 
     let raf = 0;
     const handlePointer = (e: MouseEvent) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         if (!bgRef.current) return;
-        const x = (e.clientX / window.innerWidth - 0.5) * -18;
-        const y = (e.clientY / window.innerHeight - 0.5) * -12;
-        bgRef.current.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(1.06)`;
+        const x = (e.clientX / window.innerWidth - 0.5) * -14;
+        const y = (e.clientY / window.innerHeight - 0.5) * -10;
+        bgRef.current.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(1.03)`;
       });
     };
 
@@ -31,13 +32,16 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#080808] pb-8 pt-28"
+      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#080808] pb-7 pt-[64px] sm:pb-8 sm:pt-[72px]"
     >
-      {/* Background visual with subtle pointer parallax */}
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+      {/* Cinematic hero backdrop framed cleanly beneath the fixed header */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[64px] h-[54svh] overflow-hidden sm:top-[72px] sm:h-[60svh] md:inset-y-0 md:top-[72px] md:h-auto"
+      >
         <div
           ref={bgRef}
-          className="h-full w-full scale-[1.04] transition-transform duration-700 ease-out will-change-transform"
+          className="h-full w-full transition-transform duration-700 ease-out will-change-transform md:scale-[1.02]"
         >
           {!imgFailed && (
             <img
@@ -46,20 +50,21 @@ export function Hero() {
               fetchPriority="high"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className="h-full w-full object-cover object-[70%_44%]"
+              className="h-full w-full object-cover object-[78%_36%] sm:object-[78%_40%] md:object-[76%_48%]"
             />
           )}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/55 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#080808] via-[#080808]/65 to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#080808]/90 to-transparent" />
+        {/* Mobile & desktop atmospheric blending scrims */}
+        <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#080808] to-transparent md:h-24 md:from-[#080808]/85" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-transparent md:h-1/2 md:via-[#080808]/45" />
+        <div className="hidden md:absolute md:inset-0 md:block md:bg-gradient-to-r md:from-[#080808]/95 md:via-[#080808]/35 md:to-transparent" />
       </div>
 
       {/* Main editorial hero content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 lg:px-12">
-        <p className="mb-6 flex items-center gap-4 font-mono text-xs tracking-[0.18em] text-neutral-300">
-          <span aria-hidden="true" className="h-px w-8 bg-[#FFC400]" />
-          Digital marketing &amp; creative company
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pt-[32svh] sm:px-6 sm:pt-[34svh] md:pt-0 lg:px-12">
+        <p className="mb-4 flex items-center gap-3 font-mono text-[11px] tracking-[0.16em] text-neutral-300 sm:mb-6 sm:gap-4 sm:text-xs sm:tracking-[0.18em]">
+          <span aria-hidden="true" className="h-px w-7 shrink-0 bg-[#FFC400] sm:w-8" />
+          <span>Digital marketing &amp; creative company</span>
         </p>
 
         <h1 className="display hero-headline max-w-5xl text-white">
@@ -67,26 +72,26 @@ export function Hero() {
           <span className="block text-[#FFC400]">We capture customers.</span>
         </h1>
 
-        <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-12 md:items-end">
+        <div className="mt-7 grid gap-7 sm:mt-10 sm:gap-10 md:mt-12 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6 lg:col-span-5">
-            <p className="text-base leading-relaxed text-white sm:text-lg">
+            <p className="text-[15px] leading-relaxed text-white sm:text-lg">
               Your business is good. Let&rsquo;s be honest, the problem is that not
               enough people know about it.
             </p>
-            <p className="mt-3 text-sm font-light leading-relaxed text-neutral-300 sm:text-base">
+            <p className="mt-2.5 text-sm font-light leading-relaxed text-neutral-300 sm:mt-3 sm:text-base">
               ClickBee Media brings strategy, content, SEO, ads and conversions
               together under one roof.
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 sm:flex-row md:col-span-6 md:justify-end lg:col-span-7">
+          <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 md:col-span-6 md:justify-end lg:col-span-7">
             <a
               href="#connect"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('connect');
               }}
-              className="btn btn-primary"
+              className="btn btn-primary min-h-[48px] w-full sm:w-auto"
             >
               <span>Get My Free Strategy Call</span>
               <ArrowUpRight size={18} strokeWidth={2.2} />
@@ -97,7 +102,7 @@ export function Hero() {
                 e.preventDefault();
                 scrollToSection('services');
               }}
-              className="btn btn-ghost"
+              className="btn btn-ghost min-h-[48px] w-full sm:w-auto"
             >
               <span>Explore Our Services</span>
               <ArrowDownRight size={18} strokeWidth={2.2} />
@@ -105,20 +110,20 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5 sm:mt-12 sm:pt-6">
           <a
             href="#about"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection('about');
             }}
-            className="flex shrink-0 items-center gap-4 whitespace-nowrap font-mono text-xs tracking-[0.18em] text-neutral-300 transition-colors hover:text-white"
+            className="flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-[11px] tracking-[0.18em] text-neutral-300 transition-colors hover:text-white sm:gap-4 sm:text-xs"
           >
             <span className="scroll-line" aria-hidden="true" />
             Scroll
           </a>
 
-          <div className="flex items-center gap-2 font-mono text-xs text-neutral-400">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-neutral-400 sm:text-xs">
             <span>Hyderabad</span>
             <span aria-hidden="true">·</span>
             <span>Dallas</span>

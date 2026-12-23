@@ -48,7 +48,7 @@ export function buildWhatsAppUrl(message?: string): string {
 }
 
 export const SITE_IMAGES = {
-  hero: '/src/assets/images/hero_cinematic_billboard_1797948511655.jpg',
+  hero: '/src/assets/images/hero_cinema_gold_1797952413941.jpg',
   aboutStudio: '/src/assets/images/about_studio_1797947840501.jpg',
   aboutDetail: '/src/assets/images/about_detail_1797947840751.jpg',
   localGrowth: '/src/assets/images/service_local_growth_1797947842918.jpg',
@@ -88,11 +88,11 @@ export const ABOUT_PRINCIPLES: SimpleItem[] = [
 export const MISSION_VISION: SimpleItem[] = [
   {
     title: 'Mission',
-    text: 'To deliver creative, data-driven marketing that helps businesses grow steadily online.',
+    text: 'To make world-class digital marketing, global technology, and innovative business solutions accessible to businesses of all sizes, helping them strengthen their brands, attract customers, and achieve measurable growth.',
   },
   {
     title: 'Vision',
-    text: 'To be a trusted partner for brands, bringing creativity, technology and honest results together.',
+    text: 'To become a globally trusted digital marketing and technology partner, bridging global innovation with local business needs and empowering businesses worldwide to compete, grow, and succeed.',
   },
 ];
 
@@ -399,5 +399,7 @@ export const OFFICES: OfficeLocation[] = [
 export function scrollToSection(id: string): void {
   const el = document.getElementById(id);
   if (!el) return;
-  el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  const headerOffset = id === 'home' ? 0 : window.innerWidth < 640 ? 64 : 72;
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
+  window.scrollTo({top, behavior: 'smooth'});
 }

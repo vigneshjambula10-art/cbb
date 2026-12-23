@@ -16,7 +16,14 @@
     color: #ffffff;
     font-family: "Lexend", sans-serif;
     scroll-behavior: smooth;
+    scroll-padding-top: 64px;
     overflow-x: clip;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 72px;
+    }
   }
 
   body {
@@ -31,7 +38,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #ffc400;
+    outline: 2px solid rgba(255, 255, 255, 0.7);
     outline-offset: 4px;
   }
 }
@@ -45,19 +52,19 @@
 }
 
 .hero-headline {
-  font-size: clamp(2.5rem, 6.8vw, 6.1rem);
-  line-height: 0.95;
+  font-size: clamp(2.2rem, 6.8vw, 6rem);
+  line-height: 0.96;
   letter-spacing: -0.035em;
 }
 
 .h-section {
-  font-size: clamp(2.25rem, 6vw, 5.25rem);
+  font-size: clamp(2rem, 6vw, 5.25rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
 
 .h-closing {
-  font-size: clamp(2.25rem, 9.2vw, 8.75rem);
+  font-size: clamp(2.2rem, 9vw, 8.75rem);
   line-height: 0.94;
   letter-spacing: -0.035em;
 }
@@ -78,23 +85,6 @@
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Skip navigation link */
-.skip-link {
-  position: fixed;
-  top: -4rem;
-  left: 1rem;
-  z-index: 200;
-  background: #ffc400;
-  color: #080808;
-  font-weight: 600;
-  padding: 0.75rem 1rem;
-  transition: top 0.2s ease;
-}
-
-.skip-link:focus {
-  top: 1rem;
-}
-
 /* Rising gold fill button & interactive tile effect */
 .btn {
   position: relative;
@@ -102,7 +92,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  padding: 0.95rem 1.75rem;
+  padding: 0.9rem 1.35rem;
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -113,6 +103,12 @@
   transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .btn {
+    padding: 0.95rem 1.75rem;
+  }
 }
 
 .btn::before,

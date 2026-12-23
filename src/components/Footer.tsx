@@ -18,10 +18,10 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-[#080808]">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         {/* Closing call to action */}
-        <div className="flex flex-col items-center border-b border-neutral-800 py-24 text-center sm:py-32 lg:py-36">
-          <BeeMark className="bee-float mb-8 w-24 text-[#FFC400] sm:mb-10 sm:w-28" />
+        <div className="flex flex-col items-center border-b border-neutral-800 py-16 text-center sm:py-32 lg:py-36">
+          <BeeMark className="bee-float mb-6 w-20 text-[#FFC400] sm:mb-10 sm:w-28" />
           <h2 className="display h-closing text-[#FFC400]">
             Ready to make
             <span className="block">some noise?</span>
@@ -32,7 +32,7 @@ export function Footer() {
               e.preventDefault();
               scrollToSection('connect');
             }}
-            className="btn btn-primary mt-12 !px-10 !py-5 text-base"
+            className="btn btn-primary mt-9 min-h-[48px] w-full !px-8 !py-4 text-base sm:mt-12 sm:w-auto sm:!px-10 sm:!py-5"
           >
             <span>Let&rsquo;s connect.</span>
             <ArrowUpRight size={20} strokeWidth={2.2} />
@@ -51,7 +51,7 @@ export function Footer() {
               }}
               className="inline-block"
             >
-              <LogoWordmark className="w-[190px]" />
+              <LogoWordmark className="w-[164px] sm:w-[190px]" />
             </a>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-neutral-400">
               A creative digital marketing company bringing strategy, content,
@@ -131,7 +131,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-neutral-800 py-8 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-neutral-800 pb-24 pt-7 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between sm:py-8">
           <p>&copy; {new Date().getFullYear()} ClickBee Media. All rights reserved.</p>
           <a
             href="#home"

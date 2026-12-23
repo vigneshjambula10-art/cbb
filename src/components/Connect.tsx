@@ -122,7 +122,7 @@ function FieldWrapper({
 }
 
 function inputClass(hasError?: string): string {
-  return `mt-2 block w-full rounded-none border-b bg-transparent px-0 py-3 text-base text-white placeholder-neutral-600 transition-colors focus:outline-none ${
+  return `mt-2 block min-h-[44px] w-full rounded-none border-b bg-transparent px-0 py-3 text-base text-white placeholder-neutral-600 transition-colors focus:outline-none ${
     hasError
       ? 'border-[#FF7B6B] focus:border-[#FF7B6B]'
       : 'border-neutral-700 focus:border-[#FFC400]'
@@ -182,9 +182,9 @@ export function Connect() {
   return (
     <section
       id="connect"
-      className="relative bg-[#141414] py-24 sm:py-32 lg:py-40"
+      className="relative scroll-mt-[64px] bg-[#141414] py-16 sm:scroll-mt-[72px] sm:py-28 lg:py-40"
     >
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionKicker index="04">Connect Now</SectionKicker>
 
         <h2 className="display h-section reveal max-w-4xl">
@@ -221,9 +221,9 @@ export function Connect() {
             <form
               noValidate
               onSubmit={handleSubmit}
-              className="border border-neutral-800 bg-[#080808] p-6 sm:p-10 lg:p-14"
+              className="border border-neutral-800 bg-[#080808] p-5 sm:p-10 lg:p-14"
             >
-              <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+              <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 sm:gap-y-9">
                 <FieldWrapper id="name" label="Full Name" error={errors.name}>
                   <input
                     id="connect-name"
@@ -403,10 +403,10 @@ export function Connect() {
                 </div>
               </div>
 
-              <div className="mt-12 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-10 flex flex-col gap-4 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                 <button
                   type="submit"
-                  className="btn btn-primary !px-9 !py-4 text-sm"
+                  className="btn btn-primary min-h-[48px] w-full !px-6 !py-4 text-sm sm:w-auto sm:!px-9"
                 >
                   <span>Prepare WhatsApp Enquiry</span>
                   <ArrowRight size={18} strokeWidth={2.2} />
@@ -430,12 +430,12 @@ export function Connect() {
                     <span className="text-white">Send</span> to reach ClickBee
                     Media.
                   </p>
-                  <div className="mt-5 flex flex-wrap items-center gap-4">
+                  <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                     <a
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-primary !px-6 !py-3"
+                      className="btn btn-primary min-h-[46px] w-full !px-6 !py-3 sm:w-auto"
                     >
                       <span>Open WhatsApp</span>
                       <ArrowUpRight size={16} strokeWidth={2.2} />
@@ -443,7 +443,7 @@ export function Connect() {
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="btn btn-ghost !px-5 !py-3"
+                      className="btn btn-ghost min-h-[46px] w-full !px-5 !py-3 sm:w-auto"
                     >
                       {copied ? (
                         <>
@@ -470,11 +470,11 @@ export function Connect() {
             What happens next
           </h3>
 
-          <ol className="-mx-6 mt-10 flex items-stretch gap-3 overflow-x-auto px-6 pb-4 lg:mx-0 lg:mt-14 lg:gap-4 lg:px-0">
+          <ol className="-mx-4 mt-8 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:mt-10 sm:px-6 lg:mx-0 lg:mt-14 lg:snap-none lg:gap-4 lg:px-0">
             {NEXT_STEPS.map((step, idx) => (
               <li
                 key={step.title}
-                className="flex shrink-0 items-center gap-3 lg:min-w-0 lg:flex-1 lg:gap-4"
+                className="flex shrink-0 snap-start items-center gap-3 lg:min-w-0 lg:flex-1 lg:gap-4"
               >
                 {idx > 0 && (
                   <ArrowRight
